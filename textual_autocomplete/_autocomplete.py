@@ -70,7 +70,7 @@ class DropdownItemHit(DropdownItem):
 
 
 class AutoCompleteList(OptionList):
-    pass
+    semantic_label = "Suggestions"
 
 
 class AutoComplete(Widget):
@@ -185,6 +185,9 @@ class AutoComplete(Widget):
     def on_mount(self) -> None:
         # Subscribe to the target widget's reactive attributes.
         self.target.message_signal.subscribe(self, self._listen_to_messages)  # type: ignore
+        # The target keeps the focus, so it is what tells a screen reader which option is
+        # highlighted. Versions of Textual that can't describe widgets ignore this.
+        self.target.semantic_popup = self.option_list
         self._subscribe_to_target()
         self._handle_target_update()
 
